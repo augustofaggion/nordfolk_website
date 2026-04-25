@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,10 +11,10 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { label: "Startseite", href: "#" },
-    { label: "Stühle", href: "#" },
+    { label: "Startseite", href: "/" },
+    { label: "Stühle", href: "/#products" },
     { label: "Über Uns", href: "#" },
-    { label: "Kontakt", href: "#" },
+    { label: "Kontakt", href: "/contact" },
   ];
 
   return (
@@ -34,14 +35,14 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="text-sm font-light text-amber-100 hover:text-white transition-all duration-300 relative group"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-amber-500 to-amber-600 transition-all duration-300 group-hover:w-full"></span>
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -91,14 +92,14 @@ export default function Navbar() {
       >
         <div className="px-4 py-6 space-y-4 bg-gradient-to-b from-amber-950/90 to-amber-950/80 border-t border-amber-900/30">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               className="block px-4 py-3 text-amber-100 hover:text-white text-sm font-light transition-all duration-200 border-l-2 border-amber-800 hover:border-amber-500 hover:pl-6"
               onClick={() => setIsOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <button className="w-full mt-4 px-4 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm transition-all duration-300 hover:from-amber-500 hover:to-amber-600">
             JETZT KAUFEN
