@@ -1,8 +1,9 @@
+import Hero from "@/components/Hero";
+
 export default function Home() {
   return (
-    <div className="">
-      <main className="f">
-      </main>
-    </div>
+    <main className="w-full">
+      <Hero />
+    </main>
   );
 }
