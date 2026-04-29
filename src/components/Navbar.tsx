@@ -12,7 +12,7 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "Startseite", href: "/" },
-    { label: "Stühle", href: "/#products" },
+    { label: "Stühle", href: "/stuehle" },
     { label: "Über Uns", href: "#" },
     { label: "Kontakt", href: "/contact" },
   ];
@@ -48,9 +48,12 @@ export default function Navbar() {
 
           {/* Shop Now Button & Mobile Menu */}
           <div className="flex items-center gap-4">
-            <button className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-wider text-sm transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-lg hover:shadow-amber-900/50">
+            <Link
+              href="/stuehle"
+              className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-wider text-sm transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-lg hover:shadow-amber-900/50"
+            >
               JETZT KAUFEN
-            </button>
+            </Link>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden">
