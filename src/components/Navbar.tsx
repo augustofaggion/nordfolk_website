@@ -15,7 +15,7 @@ export default function Navbar() {
   const navLinks = [
     { label: "Startseite", href: "/" },
     { label: "Stühle", href: "/stuehle" },
-    { label: "Über Uns", href: "#" },
+    { label: "Über Uns", href: "/about-us" },
     { label: "Kontakt", href: "/contact" },
   ];
 
