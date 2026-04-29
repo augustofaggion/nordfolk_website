@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useCart } from "@/lib/CartContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { items } = useCart();
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -48,6 +50,32 @@ export default function Navbar() {
 
           {/* Shop Now Button & Mobile Menu */}
           <div className="flex items-center gap-4">
+            {/* Cart Icon */}
+            <Link
+              href="/cart"
+              className="relative inline-flex items-center justify-center w-10 h-10 text-amber-100 hover:text-white transition-colors"
+              aria-label="Warenkorb"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                />
+              </svg>
+              {items.length > 0 && (
+                <span className="absolute -top-2 -right-2 flex items-center justify-center w-5 h-5 bg-amber-600 text-white text-xs font-light rounded-full">
+                  {items.length}
+                </span>
+              )}
+            </Link>
+
             <Link
               href="/stuehle"
               className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-wider text-sm transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-lg hover:shadow-amber-900/50"
