@@ -176,6 +176,7 @@ export default function CartPage() {
       <CheckoutOverlay
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
+        total={total}
       />
     </div>
   );
