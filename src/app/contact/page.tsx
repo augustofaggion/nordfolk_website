@@ -85,9 +85,9 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="max-w-2xl mx-auto">
           {/* Contact Form */}
-          <div className="lg:col-span-2">
+          <div>
             <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name */}
@@ -172,14 +172,14 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Information */}
-          <div className="lg:col-span-1">
-            <div className="space-y-6">
+          <div className="mt-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Phone */}
-              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-6">
-                <div className="flex items-start gap-4">
+              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-4">
+                <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     <svg
-                      className="w-6 h-6 text-amber-400"
+                      className="w-5 h-5 text-amber-400"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -193,10 +193,10 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-amber-100/60 uppercase tracking-wider font-light mb-1">
+                    <p className="text-xs text-amber-100/60 uppercase tracking-wider font-light mb-1">
                       Telefon
                     </p>
-                    <p className="text-amber-50 font-light">
+                    <p className="text-sm text-amber-50 font-light">
                       +49 (0) 123 456789
                     </p>
                   </div>
@@ -204,11 +204,11 @@ export default function ContactPage() {
               </div>
 
               {/* Email */}
-              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-6">
-                <div className="flex items-start gap-4">
+              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-4">
+                <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     <svg
-                      className="w-6 h-6 text-amber-400"
+                      className="w-5 h-5 text-amber-400"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -222,20 +222,22 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-amber-100/60 uppercase tracking-wider font-light mb-1">
+                    <p className="text-xs text-amber-100/60 uppercase tracking-wider font-light mb-1">
                       E-Mail
                     </p>
-                    <p className="text-amber-50 font-light">info@nordfolk.de</p>
+                    <p className="text-sm text-amber-50 font-light">
+                      info@nordfolk.de
+                    </p>
                   </div>
                 </div>
               </div>
 
               {/* Address */}
-              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-6">
-                <div className="flex items-start gap-4">
+              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-4">
+                <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     <svg
-                      className="w-6 h-6 text-amber-400"
+                      className="w-5 h-5 text-amber-400"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -255,10 +257,10 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-amber-100/60 uppercase tracking-wider font-light mb-1">
+                    <p className="text-xs text-amber-100/60 uppercase tracking-wider font-light mb-1">
                       Adresse
                     </p>
-                    <p className="text-amber-50 font-light">
+                    <p className="text-sm text-amber-50 font-light">
                       Möbelstraße 42
                       <br />
                       10115 Berlin
@@ -270,11 +272,11 @@ export default function ContactPage() {
               </div>
 
               {/* Hours */}
-              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-6">
-                <div className="flex items-start gap-4">
+              <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-4">
+                <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     <svg
-                      className="w-6 h-6 text-amber-400"
+                      className="w-5 h-5 text-amber-400"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -288,10 +290,10 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm text-amber-100/60 uppercase tracking-wider font-light mb-1">
+                    <p className="text-xs text-amber-100/60 uppercase tracking-wider font-light mb-1">
                       Öffnungszeiten
                     </p>
-                    <p className="text-amber-50 font-light text-sm">
+                    <p className="text-sm text-amber-50 font-light">
                       Mo-Fr: 10:00 - 18:00
                       <br />
                       Sa: 11:00 - 16:00

@@ -1,9 +1,27 @@
 "use client";
 
+import { useState } from "react";
+import { useToast } from "@/lib/ToastContext";
+
 import Link from "next/link";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+
+  const [email, setEmail] = useState("");
+  const { addToast } = useToast();
+
+  const handleSubscribe = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!email) {
+      addToast("Bitte geben Sie Ihre E-Mail-Adresse ein", "error");
+      return;
+    }
+
+    addToast("Vielen Dank für Ihr Abonnement!", "success");
+    setEmail("");
+  };
 
   return (
     <footer className="w-full bg-gradient-to-t from-amber-950 via-slate-900 to-amber-950/80 border-t border-amber-900/30 mt-auto">
@@ -205,26 +223,28 @@ export default function Footer() {
 
         {/* Newsletter Subscription */}
         <div className="bg-gradient-to-br from-amber-900/30 to-slate-900/40 backdrop-blur-sm border border-amber-800/30 rounded-sm p-8 mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-lg font-light text-amber-50 mb-2">
-                Newsletter
-              </h3>
-              <p className="text-amber-100/60 font-light text-sm">
-                Abonnieren Sie unseren Newsletter und erhalten Sie exklusive
-                Angebote und Updates.
-              </p>
-            </div>
-            <div className="flex gap-2">
+          <div className="bg-amber-900/20 border border-amber-800/30 rounded-sm p-6 md:p-8">
+            <h3 className="text-xl font-light text-amber-50 mb-4">
+              Newsletter
+            </h3>
+            <form
+              onSubmit={handleSubscribe}
+              className="flex flex-col md:flex-row gap-3"
+            >
               <input
                 type="email"
-                placeholder="Ihre E-Mail Adresse"
-                className="flex-1 px-4 py-3 bg-amber-950/50 border border-amber-800/50 rounded-sm text-amber-50 font-light placeholder-amber-700 focus:outline-none focus:border-amber-500 transition-colors"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Ihre E-Mail"
+                className="flex-1 px-4 py-3 bg-amber-950/50 border border-amber-800/50 rounded-sm text-amber-50 font-light focus:outline-none focus:border-amber-500"
               />
-              <button className="px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light uppercase text-sm tracking-wider transition-all hover:from-amber-500 hover:to-amber-600">
-                Abonnieren
+              <button
+                type="submit"
+                className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-colors"
+              >
+                Abonieren
               </button>
-            </div>
+            </form>
           </div>
         </div>
 

@@ -28,10 +28,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       const id = `toast-${Date.now()}`;
       setToasts((prev) => [...prev, { id, message, type }]);
 
-      // Auto remove after 4 seconds
+      // Auto remove after 5 seconds
       setTimeout(() => {
         removeToast(id);
-      }, 4000);
+      }, 5000);
     },
     [],
   );
