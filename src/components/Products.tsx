@@ -1,5 +1,9 @@
 "use client";
 
+import { useCart } from "@/lib/CartContext";
+import { useToast } from "@/lib/ToastContext";
+import { useRouter } from "next/navigation";
+
 interface Product {
   id: number;
   name: string;
@@ -42,6 +46,20 @@ const products: Product[] = [
 ];
 
 export default function Products() {
+  const router = useRouter();
+  const { addItem } = useCart();
+  const { addToast } = useToast();
+
+  const handleAddToCart = (product: Product) => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1,
+    });
+    addToast(`${product.name} zum Warenkorb hinzugefügt`, "success");
+  };
   return (
     <section className="w-full py-24 bg-gradient-to-b from-slate-900 via-amber-950 to-amber-950">
       <div className="max-w-screen-2xl mx-auto px-6 md:px-12">
@@ -110,11 +128,11 @@ export default function Products() {
 
                 {/* Actions */}
                 <div className="flex flex-col gap-3">
-                  <button className="w-full px-4 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-wider text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-lg hover:shadow-amber-900/40">
+                  <button
+                    onClick={() => handleAddToCart(product)}
+                    className="w-full px-4 py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-wider text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-lg hover:shadow-amber-900/40"
+                  >
                     In den Wagen
-                  </button>
-                  <button className="w-full px-4 py-3 border border-amber-500/50 text-amber-50 rounded-sm font-light tracking-wider text-sm uppercase transition-all duration-300 hover:bg-amber-950/50 hover:border-amber-400">
-                    Details
                   </button>
                 </div>
               </div>
@@ -127,7 +145,7 @@ export default function Products() {
           <p className="text-amber-100/60 font-light mb-6">
             Möchten Sie unsere vollständige Kollektion sehen?
           </p>
-          <button className="px-10 py-3.5 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-2xl hover:shadow-amber-900/50">
+          <button type="button" onClick={() => router.push("/stuehle")} className="px-10 py-3.5 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-2xl hover:shadow-amber-900/50">
             Alle Produkte
           </button>
         </div>

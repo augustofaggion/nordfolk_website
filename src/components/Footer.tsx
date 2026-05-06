@@ -119,22 +119,6 @@ export default function Footer() {
                   Bestseller
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
-                >
-                  Neue Kollektion
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
-                >
-                  Sale
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -154,26 +138,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/about-us"
                   className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
                 >
                   Über Uns
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
-                >
-                  Versand & Rückgabe
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
-                >
-                  FAQ
                 </Link>
               </li>
             </ul>
@@ -207,14 +175,6 @@ export default function Footer() {
                   className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
                 >
                   AGB
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-amber-100/60 hover:text-amber-50 font-light text-sm transition-colors"
-                >
-                  Cookies
                 </Link>
               </li>
             </ul>

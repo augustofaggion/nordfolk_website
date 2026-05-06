@@ -1,6 +1,9 @@
 "use client";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center bg-gradient-to-b from-amber-950 via-amber-900 to-slate-900 overflow-hidden">
       {/* Decorative Elements */}
@@ -30,10 +33,11 @@ export default function Hero() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-          <button className="px-8 py-4 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-2xl hover:shadow-amber-900/50">
+          <button type="button"
+          onClick={() => router.push("/stuehle")} className=" cursor-pointer px-8 py-4 bg-gradient-to-r from-amber-600 to-amber-700 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:from-amber-500 hover:to-amber-600 hover:shadow-2xl hover:shadow-amber-900/50">
             Kollektion Erkunden
           </button>
-          <button className="px-8 py-4 border border-amber-500/50 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:bg-amber-950/50 hover:border-amber-400">
+          <button type="button" onClick={() => router.push("/stuehle")} className=" cursor-pointer px-8 py-4 border border-amber-500/50 text-amber-50 rounded-sm font-light tracking-widest text-sm uppercase transition-all duration-300 hover:bg-amber-950/50 hover:border-amber-400">
             Mehr Erfahren
           </button>
         </div>
